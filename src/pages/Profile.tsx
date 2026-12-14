@@ -612,7 +612,7 @@ export default function Profile() {
                 ) : (
                   <>
                     გამოწერა გაუქმებულია, ავტომატური გადახდა აღარ მოხდება.
-                    {periodEnd && ` პრემიუმი აქტიურია ${formatDateKa(periodEnd)}-მდე.`}
+                    {periodEnd && ` პრემიუმი აქტიურია ამ თარიღამდე: ${formatDateKa(periodEnd)}.`}
                   </>
                 )}
               </p>
