@@ -121,7 +121,7 @@ const EXERCISES: Exercise[] = [
   { kind: "order", prompt: "Put the words in order:", promptKa: "დაალაგე სიტყვები სწორი თანმიმდევრობით.",
     words: ["a", "I", "student", "am"], answer: "I am a student" },
   { kind: "choice", prompt: "Best opening for a job interview?", promptKa: "გასაუბრების საუკეთესო გახსნა?",
-    options: ["Yo, what's up.", "Hi, I'm Nino — thanks for taking the time to meet me.", "Hello, listen..."], correct: 1 },
+    options: ["Yo, what's up.", "Hi, I'm Nino. Thanks for taking the time to meet me.", "Hello, listen..."], correct: 1 },
 ];
 
 // ---------- Main ----------
@@ -347,7 +347,7 @@ export default function SelfIntroduction() {
         <p className="ka text-[11px] uppercase tracking-wider text-ink font-semibold">{"\n"}</p>
         <h1 className="ka text-2xl font-bold text-wine mt-1">შენი პროფესიონალური წარდგენა</h1>
         <p className="ka text-xs text-ink-muted mt-1">
-          ნაბიჯ-ნაბიჯ ისწავლე როგორ წარადგინო თავი ინგლისურად.
+          ნაბიჯ-ნაბიჯ ისწავლე, როგორ წარადგინო თავი ინგლისურად.
           {biz?.level && <span className="ml-1">• დონე: <span className="font-semibold text-wine">{LEVEL_LABELS[biz.level] ?? biz.level}</span></span>}
         </p>
       </div>

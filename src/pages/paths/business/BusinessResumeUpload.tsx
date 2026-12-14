@@ -253,7 +253,7 @@ export default function BusinessResumeUpload() {
         <h1 className="ka text-2xl font-bold text-wine mt-1">ატვირთე შენი რეზიუმე</h1>
         <p className="ka text-sm text-ink-muted mt-2 leading-relaxed">
           ატვირთე შენი რეზიუმე და ჩვენ მოვარგებთ ყველა გაკვეთილს შენს პროფესიონალურ
-          გამოცდილებას. ასევე გამოგადგება Cover Letter-ების და ელ-ფოსტების დასაწერად.
+          გამოცდილებას. ასევე გამოგადგება Cover Letter-ების და იმეილების დასაწერად.
         </p>
         {/* Uploading a CV sends personal data to a third-party AI provider
             outside Georgia. The user is entitled to know that BEFORE choosing
@@ -281,7 +281,7 @@ export default function BusinessResumeUpload() {
                 </p>
                 {(existing.full_name || existing.job_title) && (
                   <p className="text-xs text-ink mt-0.5 break-words line-clamp-2">
-                    {[existing.full_name, existing.job_title].filter(Boolean).join(" — ")}
+                    {[existing.full_name, existing.job_title].filter(Boolean).join(" · ")}
                   </p>
                 )}
                 <p className="ka text-[11px] text-ink-muted mt-1">

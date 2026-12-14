@@ -62,7 +62,7 @@ const QUESTIONS: Question[] = [
     promptKa: "აირჩიე ყველაზე პროფესიონალური პასუხი.",
     options: [
       "Sorry, I forgot. Will send it later today.",
-      "Apologies for the delay — I'll have it on your desk by end of day.",
+      "Apologies for the delay. I'll have it on your desk by end of day.",
       "My bad, things got crazy. Tomorrow ok?",
       "I couldn't finish, sorry about that.",
     ],

@@ -318,7 +318,7 @@ function HomeView({
 }) {
   const tools: { id: DocType; title: string; subtitle: string }[] = [
     { id: "email", title: "პროფესიონალური იმეილი", subtitle: "აღწერე რა გინდა გადასცე, მიიღე გაპრიალებული იმეილი." },
-    { id: "email_fix", title: "გაასწორე ჩემი ელ-ფოსტა", subtitle: "ჩასვი შენი იმეილი, მიიღე გაუმჯობესებული ვერსია + ახსნა." },
+    { id: "email_fix", title: "გაასწორე ჩემი იმეილი", subtitle: "ჩასვი შენი იმეილი, მიიღე გაუმჯობესებული ვერსია + ახსნა." },
     { id: "cover_letter", title: "სამოტივაციო წერილი", subtitle: "შენი რეზიუმე + სამუშაო პოზიცია → მორგებული წერილი." },
     { id: "resume_improve", title: "რეზიუმეს გაუმჯობესება", subtitle: "კონკრეტული რჩევები, სუსტი ფრაზები, keywords, ტონი." },
     { id: "bio", title: "პროფესიონალური ბიო", subtitle: "მოკლე, საშუალო, სრული, LinkedIn-ისთვის და სხვა." },
@@ -743,7 +743,7 @@ function EmailFixFlow({ profile, onSaved }: { profile: DocsProfile; onSaved: (d:
 
   return (
     <div>
-      <h2 className="ka text-xl font-bold text-wine mb-1">გაასწორე ჩემი ელ-ფოსტა</h2>
+      <h2 className="ka text-xl font-bold text-wine mb-1">გაასწორე ჩემი იმეილი</h2>
       <p className="ka text-xs text-ink-muted mb-4">
         ჩასვი შენი იმეილი, მიიღე გაუმჯობესებული ვერსია და ისწავლე რა გასწორდა.
       </p>

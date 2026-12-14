@@ -1025,7 +1025,7 @@ export default function BusinessHome() {
               <MoreRow
                 icon={<FileText size={15} strokeWidth={2} />}
                 title="დოკუმენტების ასისტენტი"
-                sub="იმეილი, რეზიუმე, სამოტივაციო — შენი მონაცემებით"
+                sub="იმეილი, რეზიუმე და სამოტივაციო წერილი შენი მონაცემებით"
                 onClick={() => navigate("/path/business/documents")}
               />
               <MoreRow

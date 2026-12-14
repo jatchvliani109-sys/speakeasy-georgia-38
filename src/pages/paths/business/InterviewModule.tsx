@@ -773,7 +773,7 @@ export default function InterviewModule() {
           <ModeCard
             titleKa="რეალური ვაკანსია"
             badgeKa="⭐ პრემიუმ"
-            descKa="ატვირთე რეალური ვაკანსია, რომელზეც აპლიცირებ. კითხვები შენს რეზიუმესა და ვაკანსიას მოერგება — სუსტ წერტილებზეც."
+            descKa="ატვირთე რეალური ვაკანსია, რომელზეც აპლიცირებ. კითხვები შენს რეზიუმესა და ვაკანსიას მოერგება, სუსტ წერტილებზეც."
             emoji="🎯"
             locked={!hasResume || (PAYMENTS_LIVE && !isPaidUser) || aiEmpty}
             lockedHintKa={
@@ -803,7 +803,7 @@ export default function InterviewModule() {
           />
           <ModeCard
             titleKa="შემთხვევითი გასაუბრება"
-            descKa="მზა როლი — გაყიდვები, ბუღალტერია, მარკეტინგი და სხვა. რეზიუმე არ სჭირდება. სწრაფი ვარჯიში."
+            descKa="მზა როლი: გაყიდვები, ბუღალტერია, მარკეტინგი და სხვა. რეზიუმე არ სჭირდება. სწრაფი ვარჯიში."
             emoji="🎲"
             locked={aiEmpty}
             lockedHintKa={aiLockedHint}
