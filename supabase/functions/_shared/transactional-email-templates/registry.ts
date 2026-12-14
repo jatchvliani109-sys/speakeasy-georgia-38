@@ -1,5 +1,7 @@
 import type * as React from 'npm:react@18.3.1'
 
+import { template as dayAfter } from './day-after.tsx'
+import { template as firstSession } from './first-session.tsx'
 import { template as paymentConfirmation } from './payment-confirmation.tsx'
 import { template as paymentFailed } from './payment-failed.tsx'
 import { template as subscriptionCancelled } from './subscription-cancelled.tsx'
@@ -17,6 +19,8 @@ export interface TemplateEntry {
 }
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'day-after': dayAfter,
+  'first-session': firstSession,
   'payment-confirmation': paymentConfirmation,
   'payment-failed': paymentFailed,
   'subscription-cancelled': subscriptionCancelled,
