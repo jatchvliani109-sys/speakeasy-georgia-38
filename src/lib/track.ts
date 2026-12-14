@@ -96,6 +96,21 @@ export function resetTrackedUser() {
 }
 
 /**
+ * Record an event and wait until it is saved. Resolves true when the row was
+ * written, false otherwise; never throws. For the rare event that must
+ * survive a page change right after it (sign-up), so the caller can retry.
+ */
+export async function trackAwait(event: TrackEvent, props: Props = {}): Promise<boolean> {
+  try {
+    const user_id = await currentUserId();
+    const { error } = await supabase.from("analytics_events" as any).insert({ event, user_id, props });
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Record an event. Never awaited by callers, never throws.
  *
  *   track("vocab_session_completed", { questions: 23, correct: 19 });
