@@ -82,6 +82,7 @@ function clampWhyTags(value: unknown): unknown {
 
 const SYSTEM_BASE = `You are a senior professional writer helping Georgian users produce real English business documents they can actually use.
 Output STRICT JSON only — no markdown, no commentary outside JSON.
+Never use the em dash character (—) anywhere in your output, in Georgian or English. Use a comma, a colon or a full stop instead.
 Rules:
 - Output the polished English document.
 - Add 3-6 "highlights": short phrases from the document, each with a Georgian label and a one-sentence English reason. These are subtle learning moments.
@@ -140,7 +141,7 @@ ${b.jobDescription ? `Job description:\n"""${b.jobDescription.slice(0, 2500)}"""
 
 Return JSON:
 {
-  "title": "short Georgian title (e.g. 'სამოტივაციო წერილი — Product Manager')",
+  "title": "short Georgian title (e.g. 'სამოტივაციო წერილი, Product Manager')",
   "content": "Full English cover letter — header, greeting, 3 body paragraphs, closing. Use \\n\\n between paragraphs",
   "emphasized": ["1-3 short ENGLISH bullets describing which parts of their experience were emphasized and why"],
   "highlights": [
@@ -222,7 +223,7 @@ Rules:
 
 Return JSON:
 {
-  "title": "short Georgian title for saving (e.g. 'გასწორებული იმეილი — კლიენტს')",
+  "title": "short Georgian title for saving (e.g. 'გასწორებული იმეილი კლიენტს')",
   "subject": "improved English subject line (or empty string if not applicable)",
   "content": "the improved English email (greeting, body paragraphs separated by \\n\\n, sign-off)",
   "changes": [
