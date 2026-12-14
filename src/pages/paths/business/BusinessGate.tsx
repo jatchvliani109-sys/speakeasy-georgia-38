@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import {
   pullBusinessFromSupabase,
-  saveBusinessAsync,
   shouldOfferTrial,
   shouldShowTrialEnd,
 } from "./lib/state";
@@ -19,30 +18,12 @@ export default function BusinessGate() {
       const s = await pullBusinessFromSupabase(user.id);
       if (cancelled) return;
 
-      // SUBSCRIPTION EXPIRY.
-      //
-      // Premium access lives in business_state.mockPro, which the payment
-      // callback sets. Nothing would ever unset it, so a cancelled or lapsed
-      // subscription would keep full access forever. Checked on entry rather
-      // than by a scheduled job: it costs one query and cannot silently fail.
-      if (s.mockPro === true) {
-        try {
-          const { supabase } = await import("@/integrations/supabase/client");
-          const { data: sub } = await supabase
-            .from("subscriptions" as any)
-            .select("status, current_period_end")
-            .maybeSingle();
-          const ended =
-            sub &&
-            (sub as any).current_period_end &&
-            new Date((sub as any).current_period_end) < new Date();
-          if (ended) {
-            await saveBusinessAsync(user.id, { mockPro: false });
-            s.mockPro = false;
-          }
-        } catch { /* no subscriptions table yet: leave access as-is */ }
-      }
-
+      // SUBSCRIPTION EXPIRY is handled by the server, not here. Premium lives
+      // in business_state.mockPro, which only the server may change (a browser
+      // write to it is dropped on purpose, or anyone could grant themselves
+      // premium). This page used to "switch premium off" itself when a paid
+      // period ended; that write was always dropped, so cancelled users kept
+      // premium forever. The daily-tasks job now ends it (section 3 there).
 
       // ONBOARDING GATE — deliberately short.
       //

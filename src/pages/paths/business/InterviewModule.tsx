@@ -1404,17 +1404,17 @@ function ModeCard({
     <button
       onClick={locked ? onLockedClick : onClick}
       className={[
-        "w-full text-left p-4 rounded-2xl border transition-colors",
-        locked
-          ? "border-line bg-cream opacity-80"
-          : "border-line bg-card hover:border-wine/40 hover:bg-wine/5",
+        // Same sand "paper" card as the rest of the app (it was a white card
+        // on cream here, the only screen that looked different).
+        "paper-card w-full text-left p-4 rounded-2xl",
+        locked ? "opacity-70" : "lift",
       ].join(" ")}
     >
       <div className="flex items-start gap-3">
         <div className="text-2xl">{emoji}</div>
         <div className="flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="ka font-bold text-ink">{titleKa}</h3>
+            <h3 className="ka font-bold text-paper-ink">{titleKa}</h3>
             {badgeKa && (
               <span className="ka text-[10px] font-bold text-wine bg-gold/25 border border-gold/40 px-1.5 py-0.5 rounded-full">
                 {badgeKa}
@@ -1422,7 +1422,7 @@ function ModeCard({
             )}
             {locked && <span className="text-xs">🔒</span>}
           </div>
-          <p className="ka text-xs text-ink-muted mt-1 leading-relaxed">{descKa}</p>
+          <p className="ka text-xs text-paper-ink-muted mt-1 leading-relaxed">{descKa}</p>
           {locked && lockedHintKa && (
             <p className="ka text-[11px] text-wine font-semibold mt-1.5">{lockedHintKa} →</p>
           )}
