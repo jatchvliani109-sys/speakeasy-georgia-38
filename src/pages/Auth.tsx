@@ -92,8 +92,9 @@ export default function Auth() {
           options: { emailRedirectTo: afterAuthAbsolute },
         });
         if (error) throw error;
-        resetTrackedUser();          // a new account exists — re-resolve the id
-        track("signup_completed");
+        resetTrackedUser();          // a new account exists: re-resolve the id
+        // "signup_completed" is sent by the auth provider (src/lib/auth.tsx),
+        // which also covers Google sign-ups and survives the page change.
         if (!data.session) {
           setPendingEmail(email);
         } else {
