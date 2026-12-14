@@ -1,7 +1,8 @@
 // supabase/functions/daily-tasks/index.ts
 //
-// One scheduled job, run once a day. Two responsibilities:
+// One scheduled job, run once a day. Three responsibilities:
 //
+//   0. The day-after email, about a day after sign-up, to everyone.
 //   1. Trial reminders on days 2, 5 and 7.
 //   2. Renewal charges for subscriptions whose paid period has ended.
 //
@@ -21,6 +22,34 @@ import { sendAppEmail, getUserEmail, formatGeorgianDate } from "../_shared/subsc
 const MAX_ATTEMPTS = 3;
 const RETRY_DAYS = 2;
 const TRIAL_DAYS = 7;
+
+const VOCAB_URL = "https://speakbusy.com/path/business/vocabulary";
+const START_URL = "https://speakbusy.com/path/business";
+/** The two day-after emails. Whoever got one of them skips trial-day-2. */
+const ONBOARDING_TEMPLATES = ["day-after", "first-session"];
+
+/** True when this address already got one of these emails (sent or suppressed). */
+// deno-lint-ignore no-explicit-any
+async function alreadySent(admin: any, email: string, templates: string[]): Promise<boolean> {
+  const { data } = await admin
+    .from("email_send_log")
+    .select("id")
+    .eq("recipient_email", email)
+    .in("template_name", templates)
+    .in("status", ["sent", "suppressed"])
+    .limit(1);
+  return (data ?? []).length > 0;
+}
+
+/** How many words this learner has started (rows in their vocabulary progress). */
+// deno-lint-ignore no-explicit-any
+async function wordsStarted(admin: any, userId: string): Promise<number> {
+  const { count } = await admin
+    .from("business_vocab_progress")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+  return count ?? 0;
+}
 
 // The learner's "% covered" in these emails has to be the SAME number the app
 // shows them, or the email quietly contradicts the dashboard. The app divides
@@ -68,6 +97,44 @@ Deno.serve(async (req) => {
 
   const summary = { reminders: [] as unknown[], charges: [] as unknown[] };
 
+  // ── 0. DAY-AFTER EMAIL ────────────────────────────────────────────────────
+  // Almost everyone who tries SpeakBusy does it on one day only. One email,
+  // about a day after sign-up, to every new account: "your words are waiting"
+  // for people who started, "the first session takes 5 minutes" for people who
+  // did not. The window is 16 to 72 hours after sign-up, so an account made
+  // just before the job runs waits until the next day, and a missed run is
+  // caught up. The email log makes sure nobody gets it twice.
+  try {
+    const now = Date.now();
+    const { data: fresh } = await admin
+      .from("profiles")
+      .select("id, created_at")
+      .gte("created_at", new Date(now - 72 * 3600_000).toISOString())
+      .lte("created_at", new Date(now - 16 * 3600_000).toISOString())
+      .limit(500);
+
+    for (const p of fresh ?? []) {
+      const email = await getUserEmail(admin, p.id);
+      if (!email) continue;
+      if (await alreadySent(admin, email, ONBOARDING_TEMPLATES)) continue;
+
+      const words = await wordsStarted(admin, p.id);
+      const template = words > 0 ? "day-after" : "first-session";
+      await sendAppEmail({
+        templateName: template,
+        recipientEmail: email,
+        idempotencyKey: `${template}_${p.id}`,
+        templateData: words > 0
+          ? { words_started: String(words), app_url: VOCAB_URL }
+          : { app_url: START_URL },
+      });
+      summary.reminders.push({ user: p.id, template });
+    }
+  } catch (e) {
+    console.error("day-after emails failed", e);
+    summary.reminders.push({ error: String((e as Error)?.message ?? e) });
+  }
+
   // ── 1. TRIAL REMINDERS ────────────────────────────────────────────────────
   try {
     const { data: states } = await admin
@@ -104,13 +171,42 @@ Deno.serve(async (req) => {
       const email = await getUserEmail(admin, row.user_id);
       if (!email) continue;
 
+      const markSent = () =>
+        admin.from("business_state")
+          .update({ state: { ...st, trialEmailsSent: [...sent, template] } })
+          .eq("user_id", row.user_id);
+
+      // The day-after email (section 0) already covers day 2. Two emails on
+      // two days in a row is one too many, so day 2 is skipped for anyone
+      // who got it.
+      if (template === "trial-day-2" && await alreadySent(admin, email, ONBOARDING_TEMPLATES)) {
+        await markSent();
+        continue;
+      }
+
       // Their real numbers. A reminder that says "you learned 0 words" is
-      // worse than no reminder, so skip if nothing has been started.
+      // worse than no reminder, so nobody gets one with nothing started.
       const { data: prog } = await admin
         .from("business_vocab_progress")
         .select("confidence")
         .eq("user_id", row.user_id);
       const rows = prog ?? [];
+      if (!rows.length && template === "trial-day-5") {
+        // Still not started on day 5: one more "first session" email instead,
+        // but only during the trial. Accounts whose trial ended long ago are
+        // just marked, so this change does not mail old sign-ups.
+        if (dayNum < TRIAL_DAYS) {
+          await sendAppEmail({
+            templateName: "first-session",
+            recipientEmail: email,
+            idempotencyKey: `first-session-day5_${row.user_id}`,
+            templateData: { app_url: START_URL },
+          });
+          summary.reminders.push({ user: row.user_id, template: "first-session", day: dayNum });
+        }
+        await markSent();
+        continue;
+      }
       if (!rows.length && template !== "trial-ended") continue;
 
       // Same weights, same denominator and the same cap as
