@@ -187,21 +187,23 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
         </button>
         </div>
 
-        {/* next word: shown on the Georgian side, outside the turning card so
-            it never shows mirrored */}
-        <button
-          type="button"
-          onClick={next}
-          tabIndex={showBack ? 0 : -1}
-          aria-hidden={!showBack}
-          className={`ka absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 inline-flex items-center gap-1 min-h-[34px] sm:min-h-[36px] rounded-full bg-paper-btn px-3 sm:px-3.5 text-[11.5px] sm:text-[12px] font-bold text-paper-btn-fg shadow-sm transition-[opacity,translate] duration-300 hover:bg-paper-btn/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rule ${
-            showBack ? "opacity-100 translate-y-0 delay-500" : "pointer-events-none opacity-0 translate-y-1"
-          }`}
-        >
-          შემდეგი სიტყვა
-          <ArrowRight size={13} strokeWidth={2.5} />
-        </button>
       </div>
+
+    {/* next word: shown on the Georgian side. It sits outside the 3D card
+        on purpose: inside it, the turned card covered it for taps in Safari
+        and Chrome, so the button looked right but did nothing. */}
+      <button
+        type="button"
+        onClick={next}
+        tabIndex={showBack ? 0 : -1}
+        aria-hidden={!showBack}
+        className={`ka absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 inline-flex items-center gap-1 min-h-[34px] sm:min-h-[36px] rounded-full bg-paper-btn px-3 sm:px-3.5 text-[11.5px] sm:text-[12px] font-bold text-paper-btn-fg shadow-sm transition-[opacity,translate] duration-300 hover:bg-paper-btn/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rule ${
+          showBack ? "opacity-100 translate-y-0 delay-500" : "pointer-events-none opacity-0 translate-y-1"
+        }`}
+      >
+        შემდეგი სიტყვა
+        <ArrowRight size={13} strokeWidth={2.5} />
+      </button>
     </div>
   );
 }
