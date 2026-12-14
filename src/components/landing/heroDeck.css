@@ -1,0 +1,37 @@
+/* src/components/landing/heroDeck.css
+   The "you can turn me" hint on the hero flashcard. It runs only until the
+   visitor first taps the card (HeroDeck removes the classes), and never with
+   reduced motion. Transform and opacity only. */
+
+/* Every few seconds the card lifts its right edge a little and settles,
+   as if a finger had started to turn it. */
+@keyframes heroPeek {
+  0%, 62%, 100% { transform: rotateY(0deg); }
+  70%           { transform: rotateY(-22deg) rotateX(3deg); }
+  78%           { transform: rotateY(4deg); }
+  84%           { transform: rotateY(0deg); }
+}
+.hero-peek {
+  animation: heroPeek 4.2s cubic-bezier(0.45, 0, 0.25, 1) 1.8s infinite;
+  transform-origin: 30% 50%;
+}
+
+/* A soft ring around the small hand, in time with the lift. */
+@keyframes heroTap {
+  0%, 60%, 100% { transform: scale(1); opacity: 0; }
+  68%           { transform: scale(1); opacity: 0.55; }
+  84%           { transform: scale(2.1); opacity: 0; }
+}
+.hero-tap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0;
+  animation: heroTap 4.2s ease-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-peek, .hero-tap::after { animation: none; }
+}

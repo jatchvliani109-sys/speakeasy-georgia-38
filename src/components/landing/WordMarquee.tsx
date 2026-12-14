@@ -4,7 +4,8 @@
 // its Georgian underneath. Scrolling pushes them: the faster you scroll, the
 // faster they run and the more they lean, then they ease back to a drift.
 //
-// Words and translations are copied from the real bank (vocabBank.ts).
+// Words come from the real bank, a fresh random set on every visit
+// (landingWords.ts).
 //
 // Runs its own animation loop only while the band is on screen. Each frame
 // writes one transform per row. Reduced motion: the rows stand still.
@@ -15,27 +16,9 @@
 
 import { useEffect, useRef } from "react";
 import { scrollVelocity, useReducedMotion } from "@/lib/motion";
+import { marqueeRows } from "./landingWords";
 
-const ROW_A = [
-  { en: "Deadline", ka: "ბოლო ვადა" },
-  { en: "Revenue", ka: "შემოსავალი" },
-  { en: "Stakeholder", ka: "დაინტერესებული მხარე" },
-  { en: "Invoice", ka: "ანგარიშფაქტურა" },
-  { en: "Priority", ka: "პრიორიტეტი" },
-  { en: "Negotiate", ka: "მოლაპარაკება" },
-  { en: "Summary", ka: "შეჯამება" },
-  { en: "Blocker", ka: "შემაფერხებელი" },
-];
-const ROW_B = [
-  { en: "Feedback", ka: "უკუკავშირი" },
-  { en: "Agenda", ka: "დღის წესრიგი" },
-  { en: "Approve", ka: "დამტკიცება" },
-  { en: "Accountability", ka: "ანგარიშვალდებულება" },
-  { en: "Client", ka: "კლიენტი" },
-  { en: "Outcome", ka: "შედეგი" },
-  { en: "Engagement", ka: "ჩართულობა" },
-  { en: "Scalable", ka: "მასშტაბირებადი" },
-];
+const [ROW_A, ROW_B] = marqueeRows();
 
 const DRIFT = 0.45; // px per frame at rest
 const COPIES = 5;

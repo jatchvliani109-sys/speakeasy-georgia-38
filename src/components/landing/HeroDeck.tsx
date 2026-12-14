@@ -1,32 +1,30 @@
 // src/components/landing/HeroDeck.tsx
 //
 // The landing hero's moving part: a small deck of paper flashcards, the same
-// sand "paper" colour as the session card inside the app. The front card turns
-// over between English and Georgian (the hook that works best in the ads),
-// then the next word comes up. With a mouse, the deck leans toward the cursor
-// with a little depth between the cards. Tap or click it to turn it yourself.
+// sand "paper" colour as the session card inside the app. Tap the front card
+// to turn it between English and Georgian; tap again to turn it back. The
+// card keeps the same word on both sides. Once it shows the Georgian, a small
+// "next word" button deals the next card.
 //
-// Words are copied from the real bank (vocabBank.ts), not invented, so the
-// translations match what the app teaches. Importing the bank here would drag
-// 144 KB into the landing bundle, so the five pairs are inlined.
+// It never turns on its own. Until the visitor touches it, the card lifts a
+// corner every few seconds and a small hand pulses, as a hint that it turns.
+// The hint stops for good after the first tap.
 //
-// Motion rules: transform/opacity only, written to the elements directly; the
-// pointer loop stops when it settles; reduced motion keeps the deck still and
-// turns cards only on tap.
+// Words are a fresh random set from the real bank on every visit
+// (landingWords.ts), so the translations match what the app teaches.
+//
+// Motion rules: transform/opacity only; the pointer loop stops when it
+// settles; reduced motion keeps the deck still and drops the hint animation.
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { ArrowRight, Pointer } from "lucide-react";
 import { hasFinePointer, useReducedMotion } from "@/lib/motion";
+import { deckWords } from "./landingWords";
+import "./heroDeck.css";
 
-const WORDS = [
-  { en: "Deadline", ka: "ბოლო ვადა" },
-  { en: "Feedback", ka: "უკუკავშირი" },
-  { en: "Agenda", ka: "დღის წესრიგი" },
-  { en: "Stakeholder", ka: "დაინტერესებული მხარე" },
-  { en: "Negotiate", ka: "მოლაპარაკება" },
-];
+const WORDS = deckWords(6);
 
 const FLIP_MS = 700;
-const HOLD_MS = 2400;
 
 /** The fan is tighter on a phone so the back cards stay on screen. */
 function poseSpread() {
@@ -44,35 +42,11 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
   const reduced = useReducedMotion();
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [showBack, setShowBack] = useState(false);
-  const [frontIdx, setFrontIdx] = useState(0);
+  const [idx, setIdx] = useState(0);
+  // The Georgian face changes only while it is hidden, so a word never
+  // swaps in front of the visitor.
   const [backIdx, setBackIdx] = useState(0);
-  const paused = useRef(false);
-
-  // Auto-turn: English, then Georgian, then the next word's English.
-  // Each face's word is swapped only while that face is hidden.
-  useEffect(() => {
-    if (reduced) return;
-    let alive = true;
-    let timer = 0;
-    const step = (toBack: boolean) => {
-      timer = window.setTimeout(() => {
-        if (!alive) return;
-        if (paused.current || document.hidden) return step(toBack);
-        setShowBack(toBack);
-        window.setTimeout(() => {
-          if (!alive) return;
-          if (toBack) setFrontIdx((i) => (i + 1) % WORDS.length);
-          else setBackIdx((i) => (i + 1) % WORDS.length);
-        }, FLIP_MS);
-        step(!toBack);
-      }, HOLD_MS);
-    };
-    step(true);
-    return () => {
-      alive = false;
-      window.clearTimeout(timer);
-    };
-  }, [reduced]);
+  const [touched, setTouched] = useState(false);
 
   // Lean toward the cursor. Mouse only.
   useEffect(() => {
@@ -126,24 +100,24 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
   }, [reduced, pointerArea]);
 
   const turn = () => {
-    setShowBack((b) => {
-      const next = !b;
-      window.setTimeout(() => {
-        if (next) setFrontIdx((i) => (i + 1) % WORDS.length);
-        else setBackIdx((i) => (i + 1) % WORDS.length);
-      }, FLIP_MS);
-      return next;
-    });
+    setTouched(true);
+    setShowBack((v) => !v);
   };
 
-  const front = WORDS[frontIdx];
+  const next = () => {
+    const n = (idx + 1) % WORDS.length;
+    setIdx(n); // the English face is hidden right now
+    setShowBack(false);
+    window.setTimeout(() => setBackIdx(n), FLIP_MS);
+  };
+
+  const front = WORDS[idx];
   const back = WORDS[backIdx];
+  const hint = !touched && !reduced;
 
   return (
     <div
       className="hero-deck relative mx-auto w-[230px] sm:w-[300px] lg:w-[290px] xl:w-[320px] aspect-[16/10] sm:aspect-[4/3] [perspective:1100px]"
-      onPointerEnter={() => (paused.current = true)}
-      onPointerLeave={() => (paused.current = false)}
     >
       {/* two blank cards behind, for the deck's depth */}
       {[0, 1].map((i) => (
@@ -172,10 +146,11 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
           transformStyle: "preserve-3d",
         }}
       >
+        <div className={`absolute inset-0 [transform-style:preserve-3d] ${hint ? "hero-peek" : ""}`}>
         <button
           type="button"
           onClick={turn}
-          aria-label={`${front.en}: ${showBack ? back.ka : "გადააბრუნე თარგმანის სანახავად"}`}
+          aria-label={showBack ? `${back.en}: ${back.ka}. შეეხე, რომ უკან გადააბრუნო` : `${front.en}. შეეხე თარგმანის სანახავად`}
           className="group absolute inset-0 rounded-[22px] [transform-style:preserve-3d] transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rule focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
           style={{ transform: showBack ? "rotateY(180deg)" : "rotateY(0deg)" }}
         >
@@ -188,7 +163,14 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
             <span className="text-[1.7rem] sm:text-[2.3rem] font-extrabold tracking-tight text-paper-ink leading-none">
               {front.en}
             </span>
-            <span className="ka text-[11px] font-semibold text-paper-ink-muted">შეეხე, რომ გადააბრუნო</span>
+            <span className="ka inline-flex items-center gap-1.5 text-[11px] font-semibold text-paper-ink-muted">
+              {hint && (
+                <span className="hero-tap relative inline-flex h-5 w-5 items-center justify-center rounded-full bg-cta/15 text-cta" aria-hidden>
+                  <Pointer size={12} strokeWidth={2.4} />
+                </span>
+              )}
+              შეეხე, რომ გადააბრუნო
+            </span>
           </span>
           {/* Georgian face */}
           <span className="paper-card absolute inset-0 rounded-[22px] [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col items-start justify-between p-5 sm:p-7 text-left">
@@ -199,8 +181,25 @@ export default function HeroDeck({ pointerArea }: { pointerArea?: RefObject<HTML
             <span className="ka text-[1.3rem] sm:text-[1.75rem] font-extrabold text-paper-ink leading-tight">
               {back.ka}
             </span>
-            <span className="text-[12px] font-semibold text-paper-ink-muted">{back.en}</span>
+            {/* on a phone the card is too narrow for this line and the next-word button */}
+            <span className="invisible sm:visible text-[12px] font-semibold text-paper-ink-muted">{back.en}</span>
           </span>
+        </button>
+        </div>
+
+        {/* next word: shown on the Georgian side, outside the turning card so
+            it never shows mirrored */}
+        <button
+          type="button"
+          onClick={next}
+          tabIndex={showBack ? 0 : -1}
+          aria-hidden={!showBack}
+          className={`ka absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 inline-flex items-center gap-1 min-h-[34px] sm:min-h-[36px] rounded-full bg-paper-btn px-3 sm:px-3.5 text-[11.5px] sm:text-[12px] font-bold text-paper-btn-fg shadow-sm transition-[opacity,translate] duration-300 hover:bg-paper-btn/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rule ${
+            showBack ? "opacity-100 translate-y-0 delay-500" : "pointer-events-none opacity-0 translate-y-1"
+          }`}
+        >
+          შემდეგი სიტყვა
+          <ArrowRight size={13} strokeWidth={2.5} />
         </button>
       </div>
     </div>

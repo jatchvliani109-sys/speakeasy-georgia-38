@@ -5,7 +5,8 @@
 // lines draw from each word to its translation, one pair after another. A
 // matched pair turns charcoal. Scroll back up and the lines rewind.
 //
-// Pairs are copied from the real bank (vocabBank.ts). Line positions are
+// Pairs come from the real bank, a fresh random set on every visit
+// (landingWords.ts). Line positions are
 // measured from the chips, so they stay attached at any width.
 
 import { useRef, useState } from "react";
@@ -17,13 +18,9 @@ import {
   useReducedMotion,
   useScrollFrame,
 } from "@/lib/motion";
+import { matchWords } from "./landingWords";
 
-const PAIRS = [
-  { en: "Deadline", ka: "ბოლო ვადა" },
-  { en: "Feedback", ka: "უკუკავშირი" },
-  { en: "Revenue", ka: "შემოსავალი" },
-  { en: "Agenda", ka: "დღის წესრიგი" },
-];
+const PAIRS = matchWords(4);
 /** Order of the Georgian column: index into PAIRS. */
 const KA_ORDER = [2, 0, 3, 1];
 
