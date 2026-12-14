@@ -5,6 +5,7 @@
 //   0. The day-after email, about a day after sign-up, to everyone.
 //   1. Trial reminders on days 2, 5 and 7.
 //   2. Renewal charges for subscriptions whose paid period has ended.
+//   3. Premium ends for cancelled subscriptions whose paid period is over.
 //
 // Deliberately one function rather than two: a single cron entry is one thing
 // to configure, one thing to monitor, and one place to look when something did
@@ -412,6 +413,32 @@ Deno.serve(async (req) => {
     }
   } catch (e) {
     console.error("renewal charges failed", e);
+    summary.charges.push({ error: String((e as Error)?.message ?? e) });
+  }
+
+  // ── 3. CANCELLED SUBSCRIPTIONS WHOSE PAID PERIOD IS OVER ──────────────────
+  // A cancelled subscription keeps premium until the end of the period that
+  // was paid for, and then premium has to end. The app tried to do this from
+  // the browser on page load, but mockPro is server-owned (the browser's write
+  // is dropped on purpose), so it never ended: a subscription cancelled in
+  // October still showed "premium active" in December. It ends here instead.
+  try {
+    const { data: lapsed } = await admin
+      .from("subscriptions")
+      .select("user_id")
+      .eq("status", "cancelled")
+      .lt("current_period_end", new Date().toISOString())
+      .limit(200);
+
+    for (const sub of lapsed ?? []) {
+      await admin.from("subscriptions")
+        .update({ status: "expired", updated_at: new Date().toISOString() })
+        .eq("user_id", sub.user_id);
+      await revokePremium(admin, sub.user_id);
+      summary.charges.push({ user: sub.user_id, action: "cancelled_period_ended" });
+    }
+  } catch (e) {
+    console.error("ending cancelled subscriptions failed", e);
     summary.charges.push({ error: String((e as Error)?.message ?? e) });
   }
 
