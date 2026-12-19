@@ -504,7 +504,14 @@ function Landing() {
               <div className="text-on-dark">
                 <Wordmark size="md" />
               </div>
-              <div className="flex items-center gap-4 text-xs ka tracking-wide">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs ka tracking-wide">
+                {/* public word and lesson pages: linked from here so search engines find them */}
+                <Link to="/sitkvebi" className="hover:text-on-dark transition-colors">
+                  ბიზნეს სიტყვები
+                </Link>
+                <Link to="/gakvetilebi" className="hover:text-on-dark transition-colors">
+                  გაკვეთილები
+                </Link>
                 <Link to="/contact" className="hover:text-on-dark transition-colors">
                   დაგვიკავშირდით
                 </Link>
