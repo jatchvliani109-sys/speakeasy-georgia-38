@@ -34,6 +34,11 @@ import NotFound from "./pages/NotFound";
 // opens a screen that actually needs it.
 // ---------------------------------------------------------------------------
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+// Public word and lesson pages (SEO). One chunk, loaded only on those routes.
+const WordsIndexPage = lazy(() => import("./pages/PublicPages").then((m) => ({ default: m.WordsIndexPage })));
+const WordPage = lazy(() => import("./pages/PublicPages").then((m) => ({ default: m.WordPage })));
+const LessonsIndexPage = lazy(() => import("./pages/PublicPages").then((m) => ({ default: m.LessonsIndexPage })));
+const LessonPage = lazy(() => import("./pages/PublicPages").then((m) => ({ default: m.LessonPage })));
 const Profile = lazy(() => import("./pages/Profile"));
 const BusinessModulesList = lazy(() => import("./pages/paths/business/BusinessModulesList"));
 const BusinessGate = lazy(() => import("./pages/paths/business/BusinessGate"));
@@ -82,6 +87,10 @@ const App = () => (
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfUse />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/sitkvebi" element={<WordsIndexPage />} />
+            <Route path="/sitkva/:slug" element={<WordPage />} />
+            <Route path="/gakvetilebi" element={<LessonsIndexPage />} />
+            <Route path="/gakvetili/:slug" element={<LessonPage />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
