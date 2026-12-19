@@ -6,8 +6,8 @@ SpeakBusy ბიზნეს ინგლისურის სასწავ�
 
 ## Public pages
 
-- [Business English words in Georgian](https://speakbusy.com/sitkvebi): all 980 words, each with its own page: Georgian translation, explanation, pronunciation, audio and two examples. Example: [Deadline ქართულად](https://speakbusy.com/sitkva/deadline).
-- [Short lessons](https://speakbusy.com/gakvetilebi): common questions Georgian speakers have about English at work, such as [make or do](https://speakbusy.com/gakvetili/make-tu-do), [by or until](https://speakbusy.com/gakvetili/by-tu-until), [since or for](https://speakbusy.com/gakvetili/since-tu-for) and [false friends](https://speakbusy.com/gakvetili/false-friends).
+- [Business English words in Georgian](https://speakbusy.com/sitkvebi.html): all 980 words, each with its own page: Georgian translation, explanation, pronunciation, audio and two examples. Example: [Deadline ქართულად](https://speakbusy.com/sitkva/deadline.html).
+- [Short lessons](https://speakbusy.com/gakvetilebi.html): common questions Georgian speakers have about English at work, such as [make or do](https://speakbusy.com/gakvetili/make-tu-do.html), [by or until](https://speakbusy.com/gakvetili/by-tu-until.html), [since or for](https://speakbusy.com/gakvetili/since-tu-for.html) and [false friends](https://speakbusy.com/gakvetili/false-friends.html).
 - [Home](https://speakbusy.com/): what SpeakBusy is, with a demo you can try without signing up.
 - [Contact](https://speakbusy.com/contact), [Privacy](https://speakbusy.com/privacy), [Terms](https://speakbusy.com/terms).
 

@@ -3,8 +3,8 @@
      page (src/seo/buildPages.ts). This short version is only a fallback. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://speakbusy.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://speakbusy.com/sitkvebi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://speakbusy.com/gakvetilebi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://speakbusy.com/sitkvebi.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://speakbusy.com/gakvetilebi.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://speakbusy.com/contact</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://speakbusy.com/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://speakbusy.com/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
