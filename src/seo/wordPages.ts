@@ -43,11 +43,17 @@ const FIELD_KA: Record<string, string> = {
   hr: "HR",
 };
 
-export const wordPath = (w: VocabWord) => `/sitkva/${w.key}`;
-export const INDEX_PATH = "/sitkvebi";
+// The public URLs end in .html: Lovable's host sends any path without a file
+// extension to the app shell, so /sitkva/deadline would never reach the
+// pre-rendered file. /sitkva/deadline.html does. The clean URLs still work in
+// the app (React routes), and their canonical points at the .html address.
+export const wordPath = (w: VocabWord) => `/sitkva/${w.key}.html`;
+export const INDEX_PATH = "/sitkvebi.html";
+export const stripHtml = (slug: string) => slug.replace(/\.html$/, "");
 
 export function findBySlug(slug: string): VocabWord | undefined {
-  return ALL_WORDS.find((w) => w.key === slug);
+  const key = stripHtml(slug);
+  return ALL_WORDS.find((w) => w.key === key);
 }
 
 // ---------- small helpers ----------
@@ -170,7 +176,7 @@ export function footer(): string {
   <nav class="flex flex-wrap gap-x-5 gap-y-2">
     <a href="/" class="underline underline-offset-4">მთავარი</a>
     <a href="${INDEX_PATH}" class="underline underline-offset-4">ყველა სიტყვა</a>
-    <a href="/gakvetilebi" class="underline underline-offset-4">გაკვეთილები</a>
+    <a href="/gakvetilebi.html" class="underline underline-offset-4">გაკვეთილები</a>
     <a href="https://www.instagram.com/speakbusy/" class="underline underline-offset-4" rel="noopener">Instagram</a>
     <a href="https://www.tiktok.com/@speakbusy" class="underline underline-offset-4" rel="noopener">TikTok</a>
     <a href="/privacy" class="underline underline-offset-4">კონფიდენციალობა</a>

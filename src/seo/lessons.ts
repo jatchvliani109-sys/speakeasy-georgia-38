@@ -546,4 +546,7 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export const findLesson = (slug: string) => LESSONS.find((l) => l.slug === slug);
+export const findLesson = (slug: string) => {
+  const s = slug.replace(/\.html$/, "");
+  return LESSONS.find((l) => l.slug === s);
+};

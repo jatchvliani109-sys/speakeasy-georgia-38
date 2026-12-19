@@ -9,8 +9,8 @@
 import { LESSONS, type Lesson } from "./lessons";
 import { SITE, cta, cut, esc, footer, header, wrap, type PageHead, type StaticPage } from "./wordPages";
 
-export const LESSONS_PATH = "/gakvetilebi";
-export const lessonPath = (l: Lesson) => `/gakvetili/${l.slug}`;
+export const LESSONS_PATH = "/gakvetilebi.html";
+export const lessonPath = (l: Lesson) => `/gakvetili/${l.slug}.html`;
 
 export function lessonHead(l: Lesson): PageHead {
   const path = lessonPath(l);

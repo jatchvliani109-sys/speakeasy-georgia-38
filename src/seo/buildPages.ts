@@ -8,7 +8,8 @@
 //   dist/gakvetilebi.html        dist/gakvetili/make-tu-do.html (one per lesson)
 //   dist/sitemap.xml
 //
-// Static hosts serve /sitkva/deadline from sitkva/deadline.html. Each file is
+// The host serves sitkva/deadline.html at /sitkva/deadline.html (paths without
+// an extension go to the app shell, so the URLs keep the .html). Each file is
 // the normal app page (same scripts and styles) with the content already
 // inside <div id="root"> and its own title, description, canonical link and
 // structured data. Crawlers read it without JavaScript; for visitors, the app
@@ -30,7 +31,7 @@ const OTHER_URLS: { path: string; priority: string; freq: string }[] = [
   { path: "/terms", priority: "0.2", freq: "yearly" },
 ];
 
-const fileToPath = (file: string) => "/" + file.replace(/\.html$/, "");
+const fileToPath = (file: string) => "/" + file;
 
 function setMeta(html: string, attr: "name" | "property", key: string, value: string): string {
   const re = new RegExp(`<meta\\s+${attr}="${key}"[^>]*>`);
