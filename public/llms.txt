@@ -1,10 +1,16 @@
 # SpeakBusy
 
-> AI-powered ბიზნეს ინგლისურის სასწავლო პლატფორმა ქართველი პროფესიონალებისთვის — პერსონალიზებული მოდულები ელ-ფოსტებში, გასაუბრებებში, შეხვედრებსა და პროფესიულ ლექსიკაში.
+> SpeakBusy (speakbusy.com) is a Business English learning app for Georgian speakers. It teaches 980 business words and phrases with Georgian explanations, audio and real workplace examples, in short daily sessions with spaced repetition. It also has AI interview practice, help with emails, CVs and cover letters, and daily word games. Free to start; premium costs 13.99 GEL a month.
 
-SpeakBusy helps Georgian professionals learn business English through structured, AI-personalized modules covering business emails, job interviews, meetings, and professional vocabulary.
+SpeakBusy ბიზნეს ინგლისურის სასწავლო აპლიკაციაა ქართველებისთვის: 980 სიტყვა და ფრაზა ქართული ახსნებით, აუდიოთი და სამსახურის მაგალითებით, დღეში 5-წუთიანი სესიებით.
 
-## Pages
+## Public pages
 
-- [Home](/): Landing page — product overview, value propositions, and modules.
-- [Sign in / Sign up](/auth): Authentication for new and returning learners.
+- [Business English words in Georgian](https://speakbusy.com/sitkvebi): all 980 words, each with its own page: Georgian translation, explanation, pronunciation, audio and two examples. Example: [Deadline ქართულად](https://speakbusy.com/sitkva/deadline).
+- [Short lessons](https://speakbusy.com/gakvetilebi): common questions Georgian speakers have about English at work, such as [make or do](https://speakbusy.com/gakvetili/make-tu-do), [by or until](https://speakbusy.com/gakvetili/by-tu-until), [since or for](https://speakbusy.com/gakvetili/since-tu-for) and [false friends](https://speakbusy.com/gakvetili/false-friends).
+- [Home](https://speakbusy.com/): what SpeakBusy is, with a demo you can try without signing up.
+- [Contact](https://speakbusy.com/contact), [Privacy](https://speakbusy.com/privacy), [Terms](https://speakbusy.com/terms).
+
+## Optional
+
+- [Instagram](https://www.instagram.com/speakbusy/) and [TikTok](https://www.tiktok.com/@speakbusy): a new short Business English video every day, in Georgian.
