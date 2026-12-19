@@ -88,8 +88,10 @@ const App = () => (
             <Route path="/terms" element={<TermsOfUse />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/sitkvebi" element={<WordsIndexPage />} />
+            <Route path="/sitkvebi.html" element={<WordsIndexPage />} />
             <Route path="/sitkva/:slug" element={<WordPage />} />
             <Route path="/gakvetilebi" element={<LessonsIndexPage />} />
+            <Route path="/gakvetilebi.html" element={<LessonsIndexPage />} />
             <Route path="/gakvetili/:slug" element={<LessonPage />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
